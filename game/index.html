@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamar 13 — an escape room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23241408'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Georgia' font-weight='bold' fill='%23c9a05a' text-anchor='middle'%3E13%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="brand-no">13</span><div><h1>KAMAR 13</h1><p>Hotel Melati · est. 1927</p></div></div>
+    <div class="hud-right">
+      <div class="clockbox" title="Time in the room"><span class="hud-label">TIME</span><span id="timer">00:00</span></div>
+      <button id="hintBtn" type="button">💡 Hint <span id="hintCount">3</span></button>
+      <button id="muteBtn" type="button" aria-label="Toggle sound">🔊</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <svg id="room" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="Room 13 of the old Hotel Melati: a chained door, wardrobe, desk with a keypad drawer, stopped clock, mirror and a painting of a lady in green.">
+      <defs>
+        <pattern id="wallpaper" width="56" height="56" patternUnits="userSpaceOnUse">
+          <rect width="56" height="56" fill="#3d2f33"/>
+          <path d="M28 6 q7 10 0 20 q-7 -10 0 -20 M28 34 q7 10 0 20 q-7 -10 0 -20 M6 28 q10 -7 20 0 q-10 7 -20 0 M34 28 q10 -7 20 0 q-10 7 -20 0" fill="none" stroke="#57424a" stroke-width="1.6"/>
+          <circle cx="28" cy="28" r="2.4" fill="#6d5460"/>
+        </pattern>
+        <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".35" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+        </linearGradient>
+        <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a3226"/><stop offset="1" stop-color="#241610"/>
+        </linearGradient>
+        <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="mirrorG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9fb4b8"/><stop offset=".45" stop-color="#5d737a"/><stop offset=".55" stop-color="#87a3a8"/><stop offset="1" stop-color="#42565e"/>
+        </linearGradient>
+        <linearGradient id="doorLight" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ffb85c"/>
+        </linearGradient>
+        <pattern id="rugP" width="44" height="30" patternUnits="userSpaceOnUse">
+          <rect width="44" height="30" fill="#5e2430"/>
+          <path d="M22 4 l8 11 l-8 11 l-8 -11 Z" fill="none" stroke="#a9714b" stroke-width="1.6"/>
+          <circle cx="22" cy="15" r="2.2" fill="#c9a05a"/>
+        </pattern>
+      </defs>
+
+      <!-- walls & floor -->
+      <rect x="0" y="0" width="1280" height="408" fill="url(#wallpaper)"/>
+      <rect x="0" y="0" width="1280" height="408" fill="url(#wallShade)"/>
+      <rect x="0" y="330" width="1280" height="78" fill="#2c1e1a"/>
+      <rect x="0" y="330" width="1280" height="6" fill="#6d4c33"/>
+      <path d="M0 408 H1280 V560 H0 Z" fill="url(#floorG)"/>
+      <g stroke="#180d08" stroke-width="2" opacity=".7">
+        <path d="M0 436 H1280 M0 470 H1280 M0 510 H1280"/>
+        <path d="M160 408 L60 560 M420 408 L380 560 M680 408 L700 560 M940 408 L1020 560 M1180 408 L1300 560"/>
+      </g>
+      <ellipse cx="640" cy="505" rx="400" ry="52" fill="url(#rugP)" stroke="#8a5a3a" stroke-width="4"/>
+      <ellipse cx="640" cy="505" rx="350" ry="40" fill="none" stroke="#c9a05a" stroke-width="1.6" opacity=".6"/>
+
+      <!-- window with rain -->
+      <g id="windowArt">
+        <rect x="36" y="52" width="182" height="262" rx="6" fill="#101c26" stroke="#5a3d28" stroke-width="10"/>
+        <path d="M127 52 V314 M36 183 H218" stroke="#5a3d28" stroke-width="7"/>
+        <circle cx="82" cy="96" r="17" fill="#e8e4cf" opacity=".85"/>
+        <g class="rain" stroke="#9fc4d8" stroke-width="2" opacity=".65">
+          <path d="M60 70 l-8 26 M96 120 l-8 26 M160 66 l-8 26 M196 140 l-8 26 M70 210 l-8 26 M150 230 l-8 26 M110 260 l-8 26 M200 250 l-8 26"/>
+        </g>
+        <path d="M36 52 h34 l-8 262 H36 Z M218 52 h-34 l8 262 h26 Z" fill="#4c2233"/>
+        <path d="M44 60 q10 120 2 246 M210 60 q-10 120 -2 246" stroke="#6d3249" stroke-width="5" fill="none"/>
+        <rect x="28" y="312" width="198" height="12" rx="3" fill="#5a3d28"/>
+      </g>
+
+      <!-- wardrobe -->
+      <g id="wardrobeArt">
+        <rect x="248" y="78" width="148" height="356" rx="6" fill="#3a2417" stroke="#20130b" stroke-width="4"/>
+        <rect x="240" y="64" width="164" height="22" rx="5" fill="#4c2f1c"/>
+        <g class="wardrobe-inside">
+          <rect x="260" y="96" width="124" height="322" fill="#170d08"/>
+          <path d="M266 130 H378" stroke="#8a8a8a" stroke-width="4"/>
+          <path d="M322 130 l-26 34 h52 Z" fill="none" stroke="#b9b9b9" stroke-width="3"/>
+          <g class="uv-in-wardrobe"><rect x="312" y="196" width="20" height="52" rx="6" fill="#5b3a8a"/><rect x="316" y="184" width="12" height="14" fill="#c9a0ff"/><circle cx="322" cy="190" r="16" fill="#a06bff" opacity=".45"/></g>
+          <circle cx="290" cy="392" r="9" fill="#d8d2c0"/><circle cx="322" cy="398" r="9" fill="#cfc8b2"/><circle cx="354" cy="392" r="9" fill="#d8d2c0"/>
+        </g>
+        <g class="wardrobe-door-l"><rect x="258" y="94" width="60" height="326" fill="#54341f" stroke="#2c1a0e" stroke-width="3"/><rect x="268" y="112" width="40" height="130" fill="none" stroke="#6d4527" stroke-width="3"/><rect x="268" y="262" width="40" height="130" fill="none" stroke="#6d4527" stroke-width="3"/></g>
+        <g class="wardrobe-door-r"><rect x="326" y="94" width="60" height="326" fill="#54341f" stroke="#2c1a0e" stroke-width="3"/><rect x="336" y="112" width="40" height="130" fill="none" stroke="#6d4527" stroke-width="3"/><rect x="336" y="262" width="40" height="130" fill="none" stroke="#6d4527" stroke-width="3"/></g>
+        <circle class="wardrobe-knob" cx="322" cy="262" r="7" fill="#c9a05a" stroke="#7a5a24" stroke-width="2"/>
+        <circle class="wardrobe-keyhole" cx="322" cy="284" r="5" fill="#120a06"/><rect class="wardrobe-keyhole" x="319.5" y="284" width="5" height="11" fill="#120a06"/>
+      </g>
+
+      <!-- wall clock, stopped at 3:13 -->
+      <g id="clockArt">
+        <circle cx="528" cy="148" r="62" fill="#2c1a0e"/>
+        <circle cx="528" cy="148" r="54" fill="#e9dfc8"/>
+        <circle cx="528" cy="148" r="54" fill="none" stroke="#c9a05a" stroke-width="3"/>
+        <g font-family="Georgia,serif" font-size="17" fill="#3a2a18" text-anchor="middle">
+          <text x="528" y="112">12</text><text x="566" y="154">3</text><text x="528" y="196">6</text><text x="490" y="154">9</text>
+        </g>
+        <g stroke="#3a2a18" stroke-width="2"><path d="M528 100 v7 M528 189 v7 M480 148 h7 M569 148 h7"/></g>
+        <!-- hour hand just past 3, minute hand on 13 minutes -->
+        <path d="M528 148 L560 152" stroke="#241708" stroke-width="6" stroke-linecap="round"/>
+        <path d="M528 148 L569 139" stroke="#241708" stroke-width="4" stroke-linecap="round"/>
+        <path class="second-hand" d="M528 148 L512 176" stroke="#a33327" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="528" cy="148" r="5" fill="#7a5a24"/>
+        <text x="528" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="3" fill="#c9a05a">MELATI</text>
+      </g>
+
+      <!-- desk, newspaper, drawer with keypad -->
+      <g id="deskArt">
+        <rect x="412" y="330" width="240" height="18" rx="4" fill="#5a3a22"/>
+        <rect x="424" y="348" width="16" height="96" fill="#3a2414"/><rect x="624" y="348" width="16" height="96" fill="#3a2414"/>
+        <rect x="452" y="356" width="160" height="66" fill="#2c1a0e"/>
+        <g class="drawer-front">
+          <rect x="452" y="356" width="160" height="66" fill="#54341f" stroke="#2c1a0e" stroke-width="3"/>
+          <rect x="462" y="365" width="140" height="48" fill="none" stroke="#6d4527" stroke-width="3"/>
+          <rect x="512" y="382" width="40" height="9" rx="4" fill="#c9a05a"/>
+        </g>
+        <g class="drawer-contents">
+          <rect x="458" y="362" width="148" height="54" fill="#170d08"/>
+          <text x="500" y="398" font-size="30">🗝</text><text x="548" y="398" font-size="30">🖼</text>
+        </g>
+        <!-- keypad plate beside drawer -->
+        <g id="keypadPlate">
+          <rect x="616" y="356" width="34" height="66" rx="5" fill="#1d1d22" stroke="#c9a05a" stroke-width="2"/>
+          <g fill="#e8d9ae"><circle cx="625" cy="368" r="3"/><circle cx="633" cy="368" r="3"/><circle cx="641" cy="368" r="3"/>
+          <circle cx="625" cy="380" r="3"/><circle cx="633" cy="380" r="3"/><circle cx="641" cy="380" r="3"/>
+          <circle cx="625" cy="392" r="3"/><circle cx="633" cy="392" r="3"/><circle cx="641" cy="392" r="3"/></g>
+          <circle class="keypad-led" cx="633" cy="410" r="4" fill="#e04a3a"/>
+        </g>
+        <!-- newspaper on the desk, date circled -->
+        <g id="newspaperArt" transform="rotate(-5 500 318)">
+          <rect x="446" y="296" width="112" height="40" fill="#ddd2b4" stroke="#a99a74"/>
+          <path d="M454 306 h96 M454 314 h96 M454 322 h64" stroke="#8a7c5c" stroke-width="3"/>
+          <circle cx="536" cy="320" r="12" fill="none" stroke="#a33327" stroke-width="3"/>
+          <text x="536" y="326" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15" fill="#3a2a18">13</text>
+        </g>
+        <!-- desk lamp -->
+        <path d="M612 330 v-52" stroke="#2c2c30" stroke-width="6"/>
+        <path d="M588 278 h48 l-10 -26 h-28 Z" fill="#274d3d"/>
+        <circle cx="612" cy="292" r="52" fill="url(#lampGlow)"/>
+        <!-- teacup & book -->
+        <ellipse cx="582" cy="326" rx="15" ry="5" fill="#e9dfc8"/><path d="M570 316 h24 l-4 10 h-16 Z" fill="#f4ecd8"/>
+        <rect x="428" y="316" width="34" height="14" fill="#6d2434"/><rect x="428" y="316" width="6" height="14" fill="#c9a05a"/>
+      </g>
+
+      <!-- mirror with hidden writing -->
+      <g id="mirrorArt">
+        <path d="M682 368 V150 a58 58 0 0 1 116 0 V368 Z" fill="#4c2f1c"/>
+        <path d="M694 356 V152 a46 46 0 0 1 92 0 V356 Z" fill="url(#mirrorG)"/>
+        <path d="M706 340 L770 130 M726 348 L786 160" stroke="#ffffff" stroke-width="10" opacity=".14"/>
+        <g class="mirror-writing" font-family="'Segoe Print','Comic Sans MS',cursive" fill="#c9a0ff">
+          <text x="740" y="196" text-anchor="middle" font-size="21" transform="rotate(-3 740 196)">LOOK BEHIND</text>
+          <text x="740" y="226" text-anchor="middle" font-size="21" transform="rotate(-3 740 226)">THE LADY</text>
+          <path d="M772 248 q34 4 44 26" fill="none" stroke="#c9a0ff" stroke-width="5"/>
+          <path d="M806 262 l12 14 l-18 2 Z" fill="#c9a0ff"/>
+        </g>
+        <ellipse class="uv-glow" cx="740" cy="240" rx="90" ry="140" fill="#8a4dff" opacity="0"/>
+      </g>
+
+      <!-- painting + safe behind it -->
+      <g id="safeArt">
+        <rect x="838" y="104" width="132" height="150" rx="8" fill="#23262b" stroke="#0e0f12" stroke-width="5"/>
+        <rect x="852" y="118" width="104" height="122" rx="6" fill="#31363e" stroke="#454c56" stroke-width="2"/>
+        <g class="safe-dials" font-family="Georgia,serif" font-size="19" font-weight="bold" fill="#e8d9ae" text-anchor="middle">
+          <rect x="858" y="140" width="20" height="30" rx="4" fill="#14161a"/><rect x="884" y="140" width="20" height="30" rx="4" fill="#14161a"/>
+          <rect x="910" y="140" width="20" height="30" rx="4" fill="#14161a"/><rect x="936" y="140" width="20" height="30" rx="4" fill="#14161a"/>
+          <text x="868" y="162">?</text><text x="894" y="162">?</text><text x="920" y="162">?</text><text x="946" y="162">?</text>
+        </g>
+        <circle cx="904" cy="206" r="17" fill="none" stroke="#c9a05a" stroke-width="5"/>
+        <path d="M904 189 v34 M887 206 h34" stroke="#c9a05a" stroke-width="4"/>
+        <g class="safe-contents"><text x="872" y="232" font-size="26">🔑</text><text x="914" y="232" font-size="26">✉</text></g>
+      </g>
+      <g id="paintingArt">
+        <rect x="822" y="84" width="164" height="190" rx="4" fill="#7a5a24"/>
+        <rect x="834" y="96" width="140" height="166" fill="#1e3328"/>
+        <circle cx="904" cy="150" r="27" fill="#e5b98f"/>
+        <path d="M877 148 a27 27 0 0 1 54 0 l4 -26 a31 31 0 0 0 -62 0 Z" fill="#191210"/>
+        <circle cx="904" cy="112" r="9" fill="#191210"/>
+        <path d="M862 262 q6 -66 42 -70 q36 4 42 70 Z" fill="#1f6d4a"/>
+        <path d="M904 192 l-14 70 M904 192 l14 70" stroke="#c9a05a" stroke-width="3"/>
+        <circle cx="904" cy="206" r="6" fill="#e8d9ae"/>
+        <circle cx="895" cy="148" r="3" fill="#241708"/><circle cx="913" cy="148" r="3" fill="#241708"/>
+        <path d="M896 164 q8 6 16 0" stroke="#8a3b2e" stroke-width="3" fill="none"/>
+        <path d="M840 262 q64 -18 128 0 v0 h-128 Z" fill="#274d3d" opacity=".7"/>
+      </g>
+
+      <!-- chained door -->
+      <g id="doorArt">
+        <polygon class="door-spill" points="1046,84 1046,448 1280,560 1280,180" fill="url(#doorLight)" opacity="0"/>
+        <rect x="1036" y="62" width="188" height="392" fill="#241408"/>
+        <g class="door-leaf">
+          <rect x="1048" y="74" width="164" height="380" fill="#4c2f1c" stroke="#2c1a0e" stroke-width="4"/>
+          <rect x="1066" y="94" width="128" height="140" fill="none" stroke="#6d4527" stroke-width="4"/>
+          <rect x="1066" y="262" width="128" height="160" fill="none" stroke="#6d4527" stroke-width="4"/>
+          <rect x="1098" y="104" width="64" height="40" rx="5" fill="#c9a05a"/>
+          <text x="1130" y="135" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="#3a2a10">13</text>
+          <circle cx="1186" cy="282" r="10" fill="#c9a05a" stroke="#7a5a24" stroke-width="3"/>
+        </g>
+        <g class="door-chain" stroke="#9aa0a8" stroke-width="6" fill="none">
+          <path d="M1044 210 L1216 258 M1044 262 L1216 214"/>
+        </g>
+        <g class="door-padlock">
+          <path d="M1114 244 v-16 a16 16 0 0 1 32 0 v16" fill="none" stroke="#9aa0a8" stroke-width="7"/>
+          <rect x="1106" y="242" width="48" height="42" rx="7" fill="#c9a05a" stroke="#7a5a24" stroke-width="3"/>
+          <circle cx="1130" cy="258" r="6" fill="#241708"/><rect x="1127" y="258" width="6" height="13" fill="#241708"/>
+          <text x="1130" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8d9ae">13</text>
+        </g>
+      </g>
+
+      <!-- bed corner + suitcase + plant -->
+      <g id="bedArt">
+        <rect x="8" y="452" width="270" height="34" rx="8" fill="#e6ddc9"/>
+        <path d="M8 486 h270 v54 H8 Z" fill="#4c5a6d"/>
+        <path d="M8 486 h270 v14 H8 Z" fill="#6d7f96"/>
+        <rect x="22" y="436" width="92" height="30" rx="12" fill="#f4ecd8"/>
+        <rect x="0" y="420" width="20" height="120" fill="#3a2414"/>
+      </g>
+      <g id="suitcaseArt">
+        <rect x="962" y="452" width="96" height="58" rx="8" fill="#6d4c33" stroke="#3a2414" stroke-width="3"/>
+        <path d="M962 481 h96 M994 452 v58 M1026 452 v58" stroke="#3a2414" stroke-width="4"/>
+        <path d="M996 452 q14 -18 28 0" fill="none" stroke="#3a2414" stroke-width="5"/>
+      </g>
+      <g id="plantArt">
+        <path d="M1006 448 l8 -34 h34 l8 34 Z" fill="#7a3b2e"/>
+        <path d="M1031 414 q-30 -44 -52 -40 q18 30 44 44 M1031 414 q-6 -54 12 -72 q16 34 -4 72 M1031 414 q30 -40 54 -34 q-16 32 -46 40" fill="#2e5d3a"/>
+      </g>
+
+      <!-- chandelier -->
+      <g id="chandelier">
+        <path d="M640 0 v44" stroke="#2c2c30" stroke-width="5"/>
+        <circle cx="640" cy="58" r="95" fill="url(#lampGlow)"/>
+        <path d="M566 84 q74 34 148 0" fill="none" stroke="#7a5a24" stroke-width="5"/>
+        <g fill="#ffd98a"><circle cx="572" cy="76" r="8"/><circle cx="606" cy="90" r="8"/><circle cx="640" cy="94" r="9"/><circle cx="674" cy="90" r="8"/><circle cx="708" cy="76" r="8"/></g>
+        <g fill="#fff3d0"><circle cx="572" cy="74" r="3.4"/><circle cx="606" cy="88" r="3.4"/><circle cx="640" cy="92" r="3.8"/><circle cx="674" cy="88" r="3.4"/><circle cx="708" cy="74" r="3.4"/></g>
+      </g>
+
+      <rect x="0" y="0" width="1280" height="560" fill="none" stroke="#000" stroke-width="0"/>
+      <ellipse cx="640" cy="280" rx="760" ry="330" fill="none" stroke="#000" stroke-width="120" opacity=".28" style="filter:blur(40px)"/>
+
+      <!-- hotspots (filled by main.js labels) -->
+      <g id="hotspots"></g>
+    </svg>
+
+    <div id="hoverLabel" hidden></div>
+
+    <!-- keypad panel -->
+    <section id="keypadPanel" class="panel" hidden aria-label="Drawer keypad">
+      <h2>Desk drawer — keypad</h2>
+      <p class="panel-sub">Three digits. The room remembers a time.</p>
+      <div id="keypadDisplay" aria-live="polite">_ _ _</div>
+      <div class="keypad-grid" id="keypadGrid"></div>
+      <button class="panel-close" data-close type="button">Step back</button>
+    </section>
+
+    <!-- safe panel -->
+    <section id="safePanel" class="panel" hidden aria-label="Safe letter dials">
+      <h2>Wall safe — letter dials</h2>
+      <p class="panel-sub">Four letters. A name the house remembers.</p>
+      <div id="dialRow"></div>
+      <button id="safeTry" class="primary" type="button">Try the handle</button>
+      <button class="panel-close" data-close type="button">Step back</button>
+    </section>
+
+    <!-- intro -->
+    <section id="intro" class="overlay">
+      <div class="card">
+        <p class="card-kicker">HOTEL MELATI · ROOM NOT ON THE FLOOR PLAN</p>
+        <h2>Kamar 13</h2>
+        <p>The clerk swore this hotel has no thirteenth room — then the door clicked shut behind you, chained from the outside. Find the master key and get out before the stopped clock reaches <b>03:13</b>.</p>
+        <p class="how">Click objects to examine them. Click an inventory item, then click where to use it. Keyboard: Tab + Enter; number keys on the keypad; letters on the safe.</p>
+        <button id="beginBtn" class="primary big" type="button">Begin — the rain is listening</button>
+      </div>
+    </section>
+
+    <!-- ending -->
+    <section id="ending" class="overlay" hidden>
+      <div class="card">
+        <p class="card-kicker">THE CORRIDOR SMELLS OF RAIN AND JASMINE</p>
+        <h2>You are out.</h2>
+        <div id="stars" aria-label="Star rating"></div>
+        <p id="endStats"></p>
+        <p class="how">Behind you, softly, a clock begins to tick again. You do not look back, and you do not thank the room.</p>
+        <button id="againBtn" class="primary big" type="button">Check in again</button>
+      </div>
+    </section>
+  </main>
+
+  <p id="message" role="status" aria-live="polite">Room 13. The door is chained. Begin when ready.</p>
+
+  <footer id="inventoryBar">
+    <span class="inv-label">INVENTORY</span>
+    <div id="inventory"></div>
+    <span id="invHint">Click an item, then click where to use it.</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
